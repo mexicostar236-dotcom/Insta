@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusive VIP Profile</title>
+    <!-- प्रीमियम फॉन्ट और आइकन्स के लिए -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Bengali', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #09090b;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* मुख्य मोबाइल/डेस्कटॉप कंटेनर */
+        .profile-wrapper {
+            width: 100%;
+            max-width: 480px;
+            background: linear-gradient(180deg, #121216 0%, #09090b 100%);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+            padding-bottom: 40px;
+        }
+
+        /* VIP कोना लैंग्वेज स्विचर */
+        .vip-lang-switcher {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 25;
+        }
+
+        .vip-lang-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: rgba(12, 12, 16, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 0, 85, 0.7);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(255, 0, 85, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .vip-lang-btn:hover, .vip-lang-btn:active {
+            transform: scale(1.04);
+            background: linear-gradient(135deg, rgba(255, 0, 85, 0.88), rgba(255, 94, 0, 0.88));
+            box-shadow: 0 6px 24px rgba(255, 0, 85, 0.65);
+        }
+
+        .vip-lang-btn i.globe-icon {
+            color: #ff4d88;
+            font-size: 13px;
+        }
+
+        .vip-lang-btn:hover i.globe-icon {
+            color: #ffffff;
+        }
+
+        .vip-lang-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 230px;
+            max-height: 340px;
+            overflow: hidden;
+            flex-direction: column;
+            background: rgba(16, 16, 22, 0.97);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 8px;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.88);
+            z-index: 30;
+        }
+
+        .vip-lang-menu.open {
+            display: flex;
+            animation: fadeDrop 0.16s ease-out;
+        }
+
+        @keyframes fadeDrop {
+            from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .vip-lang-search-box {
+            position: relative;
+            margin-bottom: 6px;
+            flex-shrink: 0;
+        }
+
+        .vip-lang-search-box i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 11px;
+            color: #a1a1aa;
+            pointer-events: none;
+        }
+
+        .vip-lang-search-input {
+            width: 100%;
+            padding: 7px 10px 7px 28px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            font-size: 12px;
+            outline: none;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .vip-lang-search-input:focus {
+            border-color: #ff0055;
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .vip-lang-search-input::placeholder {
+            color: #71717a;
+        }
+
+        .vip-lang-list {
+            overflow-y: auto;
+            max-height: 275px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .vip-lang-option {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 10px;
+            border: none;
+            background: transparent;
+            color: #e4e4e7;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: 9px;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.12s ease, color 0.12s ease;
+            flex-shrink: 0;
+        }
+
+        .vip-lang-option:hover {
+            background: rgba(255, 0, 85, 0.22);
+            color: #ffffff;
+        }
+
+        .vip-lang-option.active {
+            background: linear-gradient(90deg, rgba(255, 0, 85, 0.35), rgba(255, 94, 0, 0.25));
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .vip-lang-option .check-mark {
+            color: #00e676;
+            font-size: 11px;
+            display: none;
+        }
+
+        .vip-lang-option.active .check-mark {
+            display: inline-block;
+        }
+
+        .vip-lang-empty {
+            padding: 12px 8px;
+            text-align: center;
+            font-size: 11.5px;
+            color: #71717a;
+        }
+
+        /* 1. ऊपर का बैकग्राउंड (Cover Image) */
+        .cover-link {
+            display: block;
+            width: 100%;
+            height: 230px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .cover-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .cover-link:hover img {
+            transform: scale(1.03);
+        }
+
+        .cover-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to top, #121216 5%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* 2. प्रोफाइल फोटो (DP) और नाम का सेक्शन */
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: -75px;
+            position: relative;
+            z-index: 5;
+            padding: 0 20px;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .dp-link {
+            display: block;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(45deg, #ff0055, #ff5e00, #ff007f);
+            box-shadow: 0 8px 25px rgba(255, 0, 85, 0.45);
+            position: relative;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            text-decoration: none;
+        }
+
+        .dp-link:hover, .dp-link:active {
+            transform: scale(1.04);
+            box-shadow: 0 10px 30px rgba(255, 0, 85, 0.7);
+        }
+
+        .dp-link img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #121216;
+            display: block;
+            background-color: #1e1e24;
+        }
+
+        .online-badge {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            width: 20px;
+            height: 20px;
+            background-color: #00e676;
+            border: 3px solid #121216;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00e676;
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(0, 230, 118, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); }
+        }
+
+        .profile-name {
+            margin-top: 14px;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            pointer-events: auto;
+        }
+
+        .verified-icon {
+            color: #1da1f2;
+            font-size: 18px;
+        }
+
+        .profile-bio {
+            margin-top: 6px;
+            font-size: 13.5px;
+            color: #a1a1aa;
+            max-width: 340px;
+            line-height: 1.5;
+            pointer-events: auto;
+        }
+
+        /* 3. नीचे के डायनामिक लिंक्स / बटन्स का सेक्शन */
+        .links-container {
+            margin-top: 28px;
+            padding: 0 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-btn:hover, .link-btn:active {
+            transform: translateY(-3px) scale(1.01);
+            background: rgba(255, 0, 85, 0.15);
+            border-color: rgba(255, 0, 85, 0.6);
+            box-shadow: 0 10px 25px rgba(255, 0, 85, 0.25);
+        }
+
+        .link-btn.highlight {
+            background: linear-gradient(90deg, rgba(255, 0, 85, 0.25) 0%, rgba(255, 94, 0, 0.2) 100%);
+            border: 1px solid rgba(255, 0, 85, 0.7);
+            animation: glow-pulse 2.5s infinite alternate;
+        }
+
+        @keyframes glow-pulse {
+            0% { box-shadow: 0 0 10px rgba(255, 0, 85, 0.2); }
+            100% { box-shadow: 0 0 20px rgba(255, 0, 85, 0.5); }
+        }
+
+        .btn-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn-thumb {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            background-color: #27272a;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            flex-shrink: 0;
+        }
+
+        .btn-fallback-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ff0055, #ff5e00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .btn-text-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .btn-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .btn-subtitle {
+            font-size: 11.5px;
+            color: #d4d4d8;
+            margin-top: 2px;
+        }
+
+        .btn-arrow {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: #ff2a70;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .link-btn:hover .btn-arrow {
+            transform: translateX(4px);
+            background: #ff0055;
+            color: #ffffff;
+        }
+
+        [dir="rtl"] .btn-text-group {
+            text-align: right;
+        }
+        [dir="rtl"] .link-btn:hover .btn-arrow {
+            transform: translateX(-4px);
+        }
+
+        .footer {
+            margin-top: 35px;
+            text-align: center;
+            font-size: 11px;
+            color: #52525b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-wrapper" id="profile-wrapper">
+        <!-- VIP कोना लैंग्वेज बटन + सर्च मेनू -->
+        <div class="vip-lang-switcher" id="vip-lang-switcher">
+            <button type="button" class="vip-lang-btn" id="vip-lang-toggle" aria-expanded="false">
+                <i class="fas fa-globe globe-icon"></i>
+                <span id="vip-current-lang-label">HI</span>
+                <i class="fas fa-chevron-down" style="font-size: 10px; opacity: 0.85;"></i>
+            </button>
+            <div class="vip-lang-menu" id="vip-lang-menu" role="menu">
+                <div class="vip-lang-search-box" id="vip-lang-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="vip-lang-search-input" id="vip-lang-search" placeholder="Search language..." autocomplete="off">
+                </div>
+                <div class="vip-lang-list" id="vip-lang-list"></div>
+            </div>
+        </div>
+
+        <!-- 1. ऊपर का बैकग्राउंड कवर -->
+        <a id="cover-link" href="#" target="_blank" rel="noopener noreferrer" class="cover-link">
+            <img id="cover-img" src="" alt="Cover Background" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop'">
+            <div class="cover-overlay"></div>
+        </a>
+
+        <!-- 2. प्रोफाइल फोटो और बायो -->
+        <div class="profile-header">
+            <a id="dp-link" href="#" target="_blank" rel="noopener noreferrer" class="dp-link">
+                <img id="dp-img" src="" alt="Profile DP" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=500&auto=format&fit=crop'">
+                <div class="online-badge" title="Online Now"></div>
+            </a>
+
+            <h1 class="profile-name">
+                <span id="user-name">VIP Exclusive</span>
+                <i class="fas fa-check-circle verified-icon"></i>
+            </h1>
+            <p class="profile-bio" id="user-bio">मेरी प्राइवेट गैलरी और एक्सक्लूसिव कंटेंट देखने के लिए नीचे दिए गए लिंक्स पर क्लिक करें 🔥👇</p>
+        </div>
+
+        <!-- 3. यहाँ अपने आप सारे बटन्स लोड होंगे -->
+        <div class="links-container" id="buttons-list"></div>
+
+        <div class="footer" id="footer-text">
+            18+ Adults Only • Private Access
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         आसान कंट्रोल पैनल (सबसे ऊपर टाइम सेट करें, नीचे हर बटन की लिंक्स डालें)
+         नोट: समय 24-घंटे फ़ॉर्मेट ("HH:MM") में लिखें — जैसे सुबह 6 AM = "06:00", शाम 6 PM = "18:00", रात 4 AM = "04:00"
+         ===================================================================== -->
+    <script>
+        const PROFILE_CONFIG = {
+            // 1. प्रोफाइल का नाम और बायो (डिफ़ॉल्ट)
+            name: "Riya Sharma VIP",
+            bio: "Online Now 🟢 • नीचे दिए गए किसी भी लिंक पर क्लिक करें और सीधे अंदर आएं 🔥👇",
+
+            // भाषा के हिसाब से कस्टम बायो/फुटर (यदि खाली छोड़ेंगे तो तेज़ ऑटो-अनुवाद काम करेगा)
+            translations: {
+                hi: {
+                    bio: "Online Now 🟢 • नीचे दिए गए किसी भी लिंक पर क्लिक करें और सीधे अंदर आएं 🔥👇",
+                    footer: "18+ Adults Only • Private Access"
+                },
+                en: {
+                    bio: "Online Now 🟢 • Tap any link below to enter directly 🔥👇",
+                    footer: "18+ Adults Only • Private Access"
+                },
+                ar: {
+                    bio: "متصل الآن 🟢 • اضغط على أي رابط بالأسفل للدخول مباشرة 🔥👇",
+                    footer: "للبالغين 18+ فقط • وصول خاص"
+                },
+                bn: {
+                    bio: "এখন অনলাইন 🟢 • সরাসরি ভেতরে যেতে নিচের যেকোনো লিঙ্কে ক্লিক করুন 🔥👇",
+                    footer: "শুধুমাত্র ১৮+ প্রাপ্তবয়স্কদের জন্য • প্রাইভেট অ্যাক্সেস"
+                },
+                es: {
+                    bio: "En línea ahora 🟢 • Toca cualquier enlace abajo para entrar 🔥👇",
+                    footer: "Solo mayores de 18+ • Acceso privado"
+                },
+                fr: {
+                    bio: "En ligne 🟢 • Appuyez sur un lien ci-dessous pour entrer 🔥👇",
+                    footer: "Réservé aux 18+ • Accès privé"
+                },
+                pt: {
+                    bio: "Online agora 🟢 • Toque em qualquer link abaixo para entrar 🔥👇",
+                    footer: "Apenas maiores de 18+ • Acesso privado"
+                },
+                ru: {
+                    bio: "В сети 🟢 • Нажмите на любую ссылку ниже, чтобы войти 🔥👇",
+                    footer: "Только для взрослых 18+ • Приватный доступ"
+                }
+            },
+
+            // 2. फोल्डर और मुख्य फोटो के नाम
+            imageFolder: "images/",
+            coverPhoto: "bg.jpg",
+            dpPhoto: "dp.jpg",
+            coverUrl: "https://auctionr.org/4/fbdb656d0919599b6405bfea4022fc5c",
+            dpUrl: "https://auctionr.org/4/fbdb656d0919599b6405bfea4022fc5c",
+
+            // 3. टाइम ज़ोन शेड्यूल
+            // linkIndex: 0 = पहली लिंक (Link 1), 1 = दूसरी लिंक (Link 2), 2 = तीसरी लिंक (Link 3)
+            timeSchedule: [
+                {
+                    label: "Link 1 Time (3:00 AM - 5:00 AM)",
+                    start: "03:00",
+                    end: "05:00",
+                    linkIndex: 0
+                },
+                {
+                    label: "Link 2 Time (5:00 AM - 6:00 PM)",
+                    start: "05:00",
+                    end: "18:00",
+                    linkIndex: 1
+                },
+                {
+                    label: "Link 3 Time (6:00 PM - 3:00 AM)",
+                    start: "18:00",
+                    end: "03:00",
+                    linkIndex: 2
+                }
+            ],
+
+            // 4. बटन्स की लिस्ट — हर बटन के links में [लिंक 1, लिंक 2, लिंक 3] डालें
+            buttons: [
+                {
+                    title: "Watch Full Private Video 🔥",
+                    subtitle: "Direct HD Access • Free Entry",
+                    links: [
+                        "https://auctionr.org/4/fbdb656d0919599b6405bfea4022fc5c",
+                        "https://auctionr.org/4/fbdb656d0919599b6405bfea4022fc5c",
+                         "https://auctionr.org/4/fbdb656d0919599b6405bfea4022fc5c"
+                    
+                    ],
+                    image: "1.jpg",
+                    highlight: true
+                },
+                {
+                    title: "Live Video Chat With Me 💋",
+                    subtitle: "Online Now • Tap to Join",
+                    links: [
+                        ":https://t.me/+GXPhtYjcaVs4MzQ1",
+                        "https://t.me/+GXPhtYjcaVs4MzQ1",
+                        "https://t.me/+GXPhtYjcaVs4MzQ1"
+                        
+                    ],
+                    image: "2.jpg",
+                    highlight: false
+                },
+                {
+                    title: "My Secret Telegram Channel 🔞",
+                    subtitle: "Daily New U
